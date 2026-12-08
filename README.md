@@ -56,6 +56,7 @@ GitHub Actions 每小時執行一次 notify/war.mjs，經 RoyaleAPI 代理查詢
 | Variables | NOTIFY_HOURS | 選填，結束前幾小時提醒，可填多個，例如 12,3，預設 3 |
 | Variables | NOTIFY_ON_START | 選填，填 1 在進攻日開始時多發一則，預設不發 |
 | Variables | NOTIFY_ROLE_ID | 選填，催刀提醒要標記的 Discord 身分組 ID，例如首領身分組 |
+| Variables | NOTIFY_EVERYONE | GitHub Actions 預設為 1，正式提醒標記 @everyone。設為 0 可關閉全頻道標記，改用已設定的 NOTIFY_ROLE_ID |
 
 本機執行需要 Node.js 22 以上。本機同樣經 RoyaleAPI 代理，可用同一把金鑰。在 PowerShell 設定 `$env:COC_API_KEY` 後，於儲存庫根目錄執行：
 

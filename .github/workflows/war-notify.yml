@@ -39,6 +39,7 @@ jobs:
           NOTIFY_HOURS: ${{ vars.NOTIFY_HOURS }}
           NOTIFY_ON_START: ${{ vars.NOTIFY_ON_START }}
           NOTIFY_ROLE_ID: ${{ vars.NOTIFY_ROLE_ID }}
+          NOTIFY_EVERYONE: ${{ vars.NOTIFY_EVERYONE || '1' }}
         run: node notify/war.mjs
 
       - name: 保存通知紀錄

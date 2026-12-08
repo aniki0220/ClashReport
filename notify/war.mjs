@@ -29,7 +29,7 @@ export function config(env){
   if(!key)throw new WarError('找不到 COC_API_KEY，請設定 developer.clashofclans.com 建立的金鑰。');
   return {key,base:(env.COC_API_BASE||'https://cocproxy.royaleapi.dev/v1').replace(/\/+$/,''),
     tags:list(env.CLAN_TAGS,'#9092U0LL').map(normTag),hours,onStart:env.NOTIFY_ON_START==='1',
-    dryRun:env.DRY_RUN==='1',webhook:env.DISCORD_WEBHOOK_URL||'',roleId,
+    dryRun:env.DRY_RUN==='1',webhook:env.DISCORD_WEBHOOK_URL||'',roleId,everyone:env.NOTIFY_EVERYONE==='1',
     statePath:env.STATE_FILE||fileURLToPath(new URL('state.json',import.meta.url))};
 }
 const gameTime=raw=>new Date(String(raw).replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)/,'$1-$2-$3T$4:$5:$6'));
@@ -143,15 +143,17 @@ function chunks(text){
   }
   return parts;
 }
-// mention 為 true 時在第一段開頭標記 NOTIFY_ROLE_ID 身分組，allowed_mentions 只放行這個身分組
+// 正式通知的第一段可標記全頻道或指定身分組。
 async function send(message,cfg,mention=false){
-  const role=mention&&cfg.roleId;
+  const everyone=mention&&cfg.everyone;
+  const role=mention&&!everyone&&cfg.roleId;
   const payloads=typeof message==='string'
     ?chunks(message).map(content=>({content}))
     :[{embeds:[message]}];
   for(const [i,payload] of payloads.entries()){
-    if(role&&i===0)payload.content=[`<@&${role}>`,payload.content].filter(Boolean).join('\n');
-    payload.allowed_mentions={parse:[],roles:role&&i===0?[role]:[]};
+    const ping=i===0&&(everyone?'@everyone':role?`<@&${role}>`:'');
+    if(ping)payload.content=[ping,payload.content].filter(Boolean).join('\n');
+    payload.allowed_mentions={parse:everyone&&i===0?['everyone']:[],roles:role&&i===0?[role]:[]};
     if(cfg.dryRun){console.log('----- [DRY_RUN] Discord 訊息 -----\n'+JSON.stringify(payload,null,2));continue;}
     const res=await fetch(cfg.webhook,{method:'POST',headers:{'Content-Type':'application/json','User-Agent':'war-notify'},
       body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
