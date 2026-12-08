@@ -1,3 +1,4 @@
 .env
 data/
 notify/state.json*
+ladder/ladder.json*

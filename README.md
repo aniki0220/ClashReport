@@ -4,9 +4,9 @@
 
 ## 使用與部署
 
-將根目錄的 index.html、app.js、source.js、style.css 與 .nojekyll 放到任一靜態網站空間，例如 GitHub Pages 或 NAS 的靜態網站目錄，透過 HTTP 或 HTTPS 開啟。
+將根目錄的 index.html、app.js、source.js、style.css、ladder.js、ladder.css 與 .nojekyll 放到任一靜態網站空間，例如 GitHub Pages 或 NAS 的靜態網站目錄，透過 HTTP 或 HTTPS 開啟。
 
-GitHub Pages 可在儲存庫 Settings → Pages 選擇 Deploy from a branch，選擇要發布的分支與 / (root)，儲存後使用 GitHub 提供的網址。所有網頁資源使用相對路徑，支援儲存庫子路徑。網站只需上述五個檔案，notify/ 與 .github/ 屬於催刀通知，網站不讀取。
+GitHub Pages 可在儲存庫 Settings → Pages 選擇 Deploy from a branch，選擇要發布的分支與 / (root)，儲存後使用 GitHub 提供的網址。所有網頁資源使用相對路徑，支援儲存庫子路徑。網站只需上述七個檔案，notify/、ladder/ 與 .github/ 屬於排程工作，網站不讀取。
 
 部落標籤設定在 source.js 的 clanTag。公開查詢免金鑰，不需安裝套件或建置。data/ 若仍存在，是舊版留下的本機歷史備份，已由 .gitignore 排除，網站不讀取此目錄。
 
@@ -28,6 +28,19 @@ GitHub Pages 可在儲存庫 Settings → Pages 選擇 Deploy from a branch，�
 需要網路，並依賴 ClashKing 端點持續允許瀏覽器跨網域存取。
 
 資料來自 [ClashKing](https://clashk.ing/)，圖片由 [ClashKing Assets](https://github.com/ClashKingInc/ClashKingAssets) 提供，遊戲資產屬於 Supercell。
+
+## 天梯流派
+
+頁首切換到「天梯流派」（網址加 #ladder），顯示傳奇聯賽前 20 與前 50 名常用的配兵流派、每日使用率趨勢，並可在遊戲中開啟配兵。
+
+- GitHub Actions 每天台灣時間 13:37 執行 ladder/build.mjs，只讀 ClashKing 公開端點，不需要金鑰或任何設定。
+- 資料存在 ladder-data 分支的 ladder.json，不會 commit 回 main，也不會觸發 Pages 重新部署。網頁從 raw.githubusercontent.com 讀取，網址寫在 ladder.js；fork 後要改成自己的儲存庫。
+- 第一次部署後到 Actions 分頁選「天梯流派資料」按 Run workflow，之前天梯頁會顯示讀取失敗。
+- 流派依佔兵力空間 18% 以上的兵種分類，最多三種。早於上線日的趨勢是用目前上榜玩家的戰鬥紀錄回補。
+- 公開遊戲資料缺少部分小隊的佔用空間，build.mjs 以估計值代替；遊戲新增兵種時可能需要補上。
+- GitHub 對超過 60 天沒有活動的公開儲存庫會停用排程，停用後到 Actions 分頁重新啟用。
+
+本機預覽先執行 `node ladder/build.mjs` 產生資料（需要 Node.js 22 以上），再用本機靜態伺服器開啟網頁；localhost 會讀本機的 ladder/ladder.json。
 
 ## 催刀通知
 

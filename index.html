@@ -6,13 +6,16 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>台中太陽餅 - 部落戰情室｜成員表現</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ladder.css">
     <script src="source.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="ladder.js" defer></script>
 </head>
 
 <body>
     <header>
         <div class="brand"><b class="shield">✦</b> 台中太陽餅 - 部落戰情室 </div>
+        <nav class="switch site-nav" aria-label="頁面"><a href="#" id="nav-members" aria-current="page">成員表現</a><a href="#ladder" id="nav-ladder">天梯流派</a></nav>
         <div class="preview-controls"><span id="source"></span><button id="refresh">更新資料</button></div>
     </header>
     <main>
@@ -102,6 +105,27 @@
         <p id="status" role="status"></p>
         <p class="credits">遊戲圖片由 <a href="https://github.com/ClashKingInc/ClashKingAssets" target="_blank"
                 rel="noopener noreferrer">ClashKing Assets</a> 提供。</p>
+    </main>
+    <main id="ladder-view" hidden>
+        <section class="heading">
+            <div><small>傳奇聯賽</small>
+                <h1>天梯流派</h1>
+            </div>
+            <div class="switch" id="ladder-cohorts" aria-label="統計人數"><button type="button" data-cohort="20" aria-pressed="false">前 20 名</button><button type="button" data-cohort="50" aria-pressed="true">前 50 名</button></div>
+        </section>
+        <p id="ladder-status" role="status">讀取中…</p>
+        <section class="panel" aria-labelledby="ladder-rank-title">
+            <div class="toolbar"><div><h2 id="ladder-rank-title">流派排行</h2><small id="ladder-period"></small></div></div>
+            <ol id="ladder-types"></ol>
+        </section>
+        <section class="panel" aria-labelledby="ladder-trend-title">
+            <div class="toolbar"><div><h2 id="ladder-trend-title">使用率趨勢</h2><small>每個傳奇日的進攻場次占比</small></div></div>
+            <div id="ladder-legend"></div>
+            <div id="ladder-chart"></div>
+            <details id="ladder-table"><summary>看數字表格</summary><div class="scroll"></div></details>
+            <footer>早於本功能上線的日期，是用「目前上榜玩家」過去的戰鬥紀錄回補，不是當天的前幾名。傳奇日以台灣 13:00 換日。</footer>
+        </section>
+        <p class="credits">資料與遊戲圖片來自 <a href="https://clashk.ing" target="_blank" rel="noopener noreferrer">ClashKing</a>。本內容非 Supercell 所製作、認可或贊助。</p>
     </main>
     <dialog id="points-dialog" aria-labelledby="points-title" aria-describedby="points-period">
         <div class="points-dialog-head">
